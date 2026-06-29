@@ -1,0 +1,33 @@
+{
+    "server": {
+        "name": "mcp-gateway-server",
+        "version": "0.0.1"
+    },
+    "client": {
+        "name": "mcp-gateway-client",
+        "version": "0.0.1"
+    },
+    "servers": [
+        {
+            "name":"Friendly name for Canadian Weather server",
+            "transport": "stdio",
+            "stdio": {
+                "command": "node",
+                "args": ["./example_tools/canada_weather.js"]
+
+            },
+            "clientWhitelist": ["*"],
+            "prefix": "canada_weather_"
+        },
+        {
+            "name":"Friendly name for USA Weather server",
+            "transport": "stdio",
+            "stdio": {
+                "command": "node",
+                "args": ["./example_tools/usa_weather.js"]
+            },
+            "clientWhitelist": ["*"],
+            "prefix": "usa_weather_"
+        }
+    ]
+}
